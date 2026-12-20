@@ -1,0 +1,27 @@
+app:
+  name: "customer-support-agent"
+  version: "1.0.0"
+  environment: "development"
+  host: "127.0.0.1"
+  port: 8000
+llm:
+  provider: "openrouter"
+  model: "openai/gpt-4o-mini"
+  temperature: 0.0
+embedding:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  dimension: 384
+vector_store:
+  provider: "chroma"
+  persist_directory: "storage/chroma_db"
+  collection_name: "customer-support-info"
+retrieval:
+  k: 3
+  search_type: "similarity"
+document_processing:
+  chunk_size: 500
+  chunk_overlap: 50
+  supported_file_types: ["pdf", "txt"]
+memory:
+  enabled: true
+  max_history: 10
