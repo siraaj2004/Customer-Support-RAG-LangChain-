@@ -14,13 +14,13 @@ _workflow_checked = False
 
 
 def get_workflow():
-    """Compiled LangGraph workflow, or None when langgraph is not installed."""
+    """LangChain (LCEL) chain, or None when langchain-core is not installed."""
     global _workflow, _workflow_checked
     if not _workflow_checked:
         _workflow_checked = True
         try:
-            from support_agent.graph.builder import build_graph
-            _workflow = build_graph()
+            from support_agent.graph.builder import build_chain
+            _workflow = build_chain()
         except ImportError:
             _workflow = None
     return _workflow
@@ -43,7 +43,7 @@ def run_workflow(question, customer_id="guest"):
     state = {"question": redact_pii(question), "customer_id": customer_id, "need_human": False}
     workflow = get_workflow()
     if workflow is not None:
-        result = workflow.invoke(state, config={"configurable": {"thread_id": customer_id}})
+        result = workflow.invoke(state)
     else:
         result = _run_sequential(state)
     save_message(customer_id, "user", state["question"])
