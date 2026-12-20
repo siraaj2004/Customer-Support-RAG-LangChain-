@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "customer-support-agent"
 version = "1.0.0"
-description = "AI-powered Customer Support Agent using RAG and LangGraph"
+description = "AI-powered Customer Support Agent using RAG and LangChain"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi",
@@ -19,7 +19,6 @@ dependencies = [
     "langchain-chroma",
     "langchain-huggingface",
     "langchain-text-splitters",
-    "langgraph",
     "chromadb",
     "sentence-transformers",
     "pypdf",
