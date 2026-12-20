@@ -1,12 +1,12 @@
 # AI-Powered Customer Support Agent
 
-Customer support agent built with **Python, LangGraph, RAG, ChromaDB, FastAPI and OpenRouter**.
+Customer support agent built with **Python, LangChain, RAG, ChromaDB, FastAPI and OpenRouter**.
 
 > Security first: never commit or paste a real `.env` file or API key. If a key was shared anywhere, revoke/rotate it in OpenRouter and put only the new key in your local `.env`.
 
 ## What works
 
-- LangGraph workflow: classify intent -> retrieve -> rerank -> grade -> generate -> verify -> answer or human handoff
+- Support workflow: classify intent -> retrieve -> rerank -> grade -> generate -> verify -> answer or human handoff, with LangChain for RAG retrieval and LLM calls
 - RAG over `data/knowledge_base/` (sample FAQ included so the demo runs immediately)
 - ChromaDB ingestion script for PDF/TXT knowledge-base files
 - OpenRouter LLM answer generation when `OPENROUTER_API_KEY` is set
@@ -80,7 +80,7 @@ customer-support-agent/
 |-- scripts/                 ingest / evaluate / clear vector store
 |-- src/support_agent/
 |   |-- api/                 FastAPI routes and schemas
-|   |-- graph/               LangGraph state, edges, nodes, builder
+|   |-- graph/               workflow state, routing, nodes, builder
 |   |-- rag/                 chunking, embeddings, vector store, retriever, reranker
 |   |-- memory/              checkpointer + per-customer history
 |   |-- services/            LLM, ticket and customer services
@@ -103,4 +103,4 @@ customer-support-agent/
 
 ## Author
 
-**Shaik Mahmmad Siraz** - AI/ML Engineer | Python | Machine Learning | Generative AI | RAG | LangGraph
+**Shaik Mahmmad Siraz** - AI/ML Engineer | Python | Machine Learning | Generative AI | RAG | LangChain
