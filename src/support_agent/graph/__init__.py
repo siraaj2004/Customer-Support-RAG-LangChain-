@@ -1,1 +1,1 @@
-"""Customer Support Agent LangGraph workflow."""
+"""Customer Support Agent LangChain chain workflow."""
